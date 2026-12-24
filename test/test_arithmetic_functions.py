@@ -27,13 +27,28 @@ def test_sub_two_integers(a: int, b: int, sub : int):
 @pytest.mark.parametrize('a, b, mul', [
     (-1, 2, -2),
     (90, 10, 900),
-    (0, 0 , 0)
+    (0, 0 , 0),
+    (7, 0, 0)
 ])
 def test_mul_two_integers(a: int, b: int, mul : int):
     mul_a_b = mul_two_integers(a , b)
     assert mul_a_b == mul
 
 
+@pytest.mark.parametrize('a, b, div', [
+    (10, 2, 5),
+    (7, 2, 3.5),
+    (-9, 3, -3),
+    (0, 5, 0)
+])
+def test_dev_two_integers(a: int, b: int, div: float):
+    assert dev_two_integers(a, b) == div
 
 
+def test_dev_two_integers_by_zero_returns_none():
+    assert dev_two_integers(5, 0) is None
 
+
+def test_dev_two_integers_by_zero_prints_message(capsys):
+    dev_two_integers(5, 0)
+    assert "You cannot divide by zero!" in capsys.readouterr().out
