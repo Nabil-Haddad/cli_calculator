@@ -46,7 +46,7 @@ def build_parser():
     return parser
 
 
-def main(argv=None):
+def cli(argv=None):
     args = build_parser().parse_args(argv)
 
     try:
@@ -63,4 +63,4 @@ def main(argv=None):
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    sys.exit(cli())

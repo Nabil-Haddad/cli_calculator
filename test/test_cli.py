@@ -1,6 +1,6 @@
 import pytest
 
-from src.cli import main
+from src.cli import cli
 
 
 @pytest.mark.parametrize('argv, expected', [
@@ -11,12 +11,12 @@ from src.cli import main
     (['div', '7', '2'], '7 / 2 = 3.5'),
 ])
 def test_operations_print_result(argv, expected, capsys):
-    assert main(argv) == 0
+    assert cli(argv) == 0
     assert capsys.readouterr().out.strip() == expected
 
 
 def test_division_by_zero_reports_error(capsys):
-    assert main(['div', '5', '0']) == 1
+    assert cli(['div', '5', '0']) == 1
     captured = capsys.readouterr()
     assert captured.out == ''
     assert 'cannot divide by zero' in captured.err
@@ -24,11 +24,11 @@ def test_division_by_zero_reports_error(capsys):
 
 def test_non_integer_input_is_rejected(capsys):
     with pytest.raises(SystemExit) as exc:
-        main(['sum', '2', 'x'])
+        cli(['sum', '2', 'x'])
     assert exc.value.code == 2
     assert 'invalid int value' in capsys.readouterr().err
 
 
 def test_command_is_required():
     with pytest.raises(SystemExit):
-        main([])
+        cli([])
