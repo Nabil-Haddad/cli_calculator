@@ -1,19 +1,15 @@
-def add_two_integers(number_a : int, number_b : int):
+def add_two_integers(number_a: int, number_b: int) -> int:
     return number_a + number_b
 
-def sub_two_integers(number_a : int, number_b : int):
+
+def sub_two_integers(number_a: int, number_b: int) -> int:
     return number_a - number_b
 
-def mul_two_integers(number_a : int, number_b : int):
+
+def mul_two_integers(number_a: int, number_b: int) -> int:
     return number_a * number_b
 
-def dev_two_integers(number_a : int, number_b : int):
-    try:
-        result = number_a / number_b
-    except ZeroDivisionError:
-        print("You cannot divide by zero!")
-        return 
-    return result
 
-
-
+def div_two_integers(number_a: int, number_b: int) -> float:
+    # Divide number_a by number_b; raises ZeroDivisionError if number_b is 0.
+    return number_a / number_b

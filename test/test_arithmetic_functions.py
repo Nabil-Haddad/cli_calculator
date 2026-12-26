@@ -1,5 +1,5 @@
 from src.arithmetic import (add_two_integers,sub_two_integers, 
-                            mul_two_integers , dev_two_integers)
+                            mul_two_integers , div_two_integers)
 import pytest 
 
 
@@ -41,14 +41,10 @@ def test_mul_two_integers(a: int, b: int, mul : int):
     (-9, 3, -3),
     (0, 5, 0)
 ])
-def test_dev_two_integers(a: int, b: int, div: float):
-    assert dev_two_integers(a, b) == div
+def test_div_two_integers(a: int, b: int, div: float):
+    assert div_two_integers(a, b) == div
 
 
-def test_dev_two_integers_by_zero_returns_none():
-    assert dev_two_integers(5, 0) is None
-
-
-def test_dev_two_integers_by_zero_prints_message(capsys):
-    dev_two_integers(5, 0)
-    assert "You cannot divide by zero!" in capsys.readouterr().out
+def test_div_two_integers_by_zero_raises():
+    with pytest.raises(ZeroDivisionError):
+        div_two_integers(5, 0)
