@@ -1,4 +1,4 @@
-from cli_calculator.arithmetic import (add_two_integers,sub_two_integers, 
+from calculate_cli.arithmetic import (add_two_integers,sub_two_integers, 
                             mul_two_integers , div_two_integers)
 import pytest 
 

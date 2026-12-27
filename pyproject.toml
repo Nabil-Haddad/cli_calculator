@@ -3,7 +3,7 @@ requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "cli-calculator"
+name = "calculate-cli"
 version = "0.1.0"
 description = "A small command-line calculator."
 readme = "README.md"
@@ -17,4 +17,4 @@ dependencies = []
 Homepage = "https://github.com/Nabil-Haddad/cli_calculator"
 
 [project.scripts]
-calculate = "cli_calculator.cli:cli"
+calculate = "calculate_cli.cli:cli"

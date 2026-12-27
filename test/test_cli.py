@@ -1,6 +1,6 @@
 import pytest
 
-from cli_calculator.cli import cli
+from calculate_cli.cli import cli
 
 
 @pytest.mark.parametrize('argv, expected', [

@@ -3,7 +3,7 @@
 import argparse
 import sys
 
-from cli_calculator.arithmetic import (
+from calculate_cli.arithmetic import (
     add_two_integers,
     div_two_integers,
     mul_two_integers,

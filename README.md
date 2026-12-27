@@ -1,11 +1,11 @@
-# cli-calculator
+# calculate-cli
 
 A small command-line calculator for two integers: add, subtract, multiply and divide.
 
 ## Installation
 
 ```bash
-pip install cli-calculator
+pip install calculate-cli
 ```
 
 Requires Python 3.9 or newer. There are no other dependencies.
@@ -41,7 +41,7 @@ Arguments that are not integers are rejected with a usage message and exit statu
 You can also run the package as a module:
 
 ```bash
-python -m cli_calculator.main sum 2 3
+python -m calculate_cli.main sum 2 3
 ```
 
 ## Development
