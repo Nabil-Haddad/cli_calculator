@@ -1,6 +1,25 @@
 # calculate-cli
 
-A small command-line calculator for two integers: add, subtract, multiply and divide.
+[![CI](https://github.com/Nabil-Haddad/cli_calculator/actions/workflows/ci.yaml/badge.svg)](https://github.com/Nabil-Haddad/cli_calculator/actions/workflows/ci.yaml)
+![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue)
+[![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
+
+A small, dependency-free command-line calculator for adding, subtracting, multiplying and dividing two integers.
+
+```console
+$ calculate sum 2 3
+2 + 3 = 5
+$ calculate div 10 4
+10 / 4 = 2.5
+```
+
+## Features
+
+- Four operations: addition, subtraction, multiplication and division
+- Clear, readable output such as `10 / 4 = 2.5`
+- Friendly error messages and meaningful exit codes, so it works well in scripts
+- Pure Python with no runtime dependencies
+- Tested on Linux and Windows with Python 3.10 to 3.13
 
 ## Installation
 
@@ -8,35 +27,35 @@ A small command-line calculator for two integers: add, subtract, multiply and di
 pip install calculate-cli
 ```
 
-Requires Python 3.10 or newer. There are no other dependencies.
+To install it as an isolated command-line tool, use [pipx](https://pipx.pypa.io):
+
+```bash
+pipx install calculate-cli
+```
+
+Requires Python 3.10 or newer.
 
 ## Usage
 
-```bash
+```text
 calculate <command> <first_number> <second_number>
 ```
 
 | Command | Operation      | Example              | Output         |
 |---------|----------------|----------------------|----------------|
-| `sum`   | addition       | `calculate sum 2 3`  | `2 + 3 = 5`    |
-| `sub`   | subtraction    | `calculate sub 2 5`  | `2 - 5 = -3`   |
-| `mul`   | multiplication | `calculate mul 4 -3` | `4 * -3 = -12` |
-| `div`   | division       | `calculate div 10 4` | `10 / 4 = 2.5` |
+| `sum`   | Addition       | `calculate sum 2 3`  | `2 + 3 = 5`    |
+| `sub`   | Subtraction    | `calculate sub 2 5`  | `2 - 5 = -3`   |
+| `mul`   | Multiplication | `calculate mul 4 -3` | `4 * -3 = -12` |
+| `div`   | Division       | `calculate div 10 4` | `10 / 4 = 2.5` |
 
-Whole-number results are printed without a trailing `.0`.
+Both arguments must be integers, and negative numbers are accepted. Whole-number results are printed without a trailing `.0`, so `calculate div 10 5` prints `10 / 5 = 2`.
 
-Run `calculate --help`, or `calculate <command> --help`, for details.
+For details on any command, run:
 
-### Errors
-
-Dividing by zero prints an error to stderr and exits with status `1`:
-
-```console
-$ calculate div 5 0
-Error: cannot divide by zero.
+```bash
+calculate --help
+calculate <command> --help
 ```
-
-Arguments that are not integers are rejected with a usage message and exit status `2`.
 
 You can also run the package as a module:
 
@@ -44,21 +63,55 @@ You can also run the package as a module:
 python -m calculate_cli.main sum 2 3
 ```
 
+### Exit codes
+
+| Code | Meaning                                                                  |
+|------|--------------------------------------------------------------------------|
+| `0`  | Success                                                                  |
+| `1`  | Division by zero. The error is written to stderr, nothing goes to stdout |
+| `2`  | Invalid usage, such as a missing command or a non-integer argument       |
+
+```console
+$ calculate div 5 0
+Error: cannot divide by zero.
+$ echo $?
+1
+```
+
 ## Development
+
+Clone the repository and install it in editable mode with the test dependencies:
 
 ```bash
 git clone https://github.com/Nabil-Haddad/cli_calculator.git
 cd cli_calculator
-pip install -e . pytest
+pip install -e ".[test]"
+```
+
+Run the tests:
+
+```bash
 pytest
 ```
 
-To build the distribution files:
+Build the source distribution and wheel:
 
 ```bash
 pip install build
 python -m build
 ```
+
+### Project layout
+
+```text
+src/calculate_cli/
+├── arithmetic.py   # the four operations
+├── cli.py          # argument parsing and output formatting
+└── main.py         # `python -m calculate_cli.main` entry point
+test/               # pytest test suite
+```
+
+Every pull request and every push to `main` runs the test suite on Ubuntu and Windows across Python 3.10 to 3.13 using GitHub Actions.
 
 ## License
 
