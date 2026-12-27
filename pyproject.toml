@@ -17,4 +17,4 @@ dependencies = []
 Homepage = "https://github.com/Nabil-Haddad/cli_calculator"
 
 [project.scripts]
-cli_calculator = "cli_calculator.cli:cli"
+calculate = "cli_calculator.cli:cli"

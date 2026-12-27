@@ -28,7 +28,7 @@ def format_number(value):
 
 def build_parser():
     parser = argparse.ArgumentParser(
-        prog="cli_calculator",
+        prog="calculate",
         description="A simple command-line calculator for two integers.",
     )
     subparsers = parser.add_subparsers(

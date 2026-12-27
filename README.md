@@ -13,26 +13,26 @@ Requires Python 3.9 or newer. There are no other dependencies.
 ## Usage
 
 ```bash
-cli_calculator <command> <first_number> <second_number>
+calculate <command> <first_number> <second_number>
 ```
 
-| Command | Operation      | Example                  | Output          |
-|---------|----------------|--------------------------|-----------------|
-| `sum`   | addition       | `cli_calculator sum 2 3` | `2 + 3 = 5`     |
-| `sub`   | subtraction    | `cli_calculator sub 2 5` | `2 - 5 = -3`    |
-| `mul`   | multiplication | `cli_calculator mul 4 -3`| `4 * -3 = -12`  |
-| `div`   | division       | `cli_calculator div 10 4`| `10 / 4 = 2.5`  |
+| Command | Operation      | Example              | Output         |
+|---------|----------------|----------------------|----------------|
+| `sum`   | addition       | `calculate sum 2 3`  | `2 + 3 = 5`    |
+| `sub`   | subtraction    | `calculate sub 2 5`  | `2 - 5 = -3`   |
+| `mul`   | multiplication | `calculate mul 4 -3` | `4 * -3 = -12` |
+| `div`   | division       | `calculate div 10 4` | `10 / 4 = 2.5` |
 
 Whole-number results are printed without a trailing `.0`.
 
-Run `cli_calculator --help`, or `cli_calculator <command> --help`, for details.
+Run `calculate --help`, or `calculate <command> --help`, for details.
 
 ### Errors
 
 Dividing by zero prints an error to stderr and exits with status `1`:
 
 ```console
-$ cli_calculator div 5 0
+$ calculate div 5 0
 Error: cannot divide by zero.
 ```
 
