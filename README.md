@@ -8,7 +8,7 @@ A small command-line calculator for two integers: add, subtract, multiply and di
 pip install calculate-cli
 ```
 
-Requires Python 3.9 or newer. There are no other dependencies.
+Requires Python 3.10 or newer. There are no other dependencies.
 
 ## Usage
 
