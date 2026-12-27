@@ -1,5 +1,18 @@
+# Python bytecode
 __pycache__/
 *.pyc
-.pytest_cache/
-.vscode/
 
+# Packaging and build output
+build/
+dist/
+*.egg-info/
+
+# Test and tool caches
+.pytest_cache/
+
+# Virtual environments
+.venv/
+venv/
+
+# Editor settings
+.vscode/
