@@ -3,6 +3,7 @@
 [![CI](https://github.com/Nabil-Haddad/cli_calculator/actions/workflows/ci.yaml/badge.svg)](https://github.com/Nabil-Haddad/cli_calculator/actions/workflows/ci.yaml)
 ![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
+[![PyPI](https://img.shields.io/pypi/v/calculate-cli)](https://pypi.org/project/calculate-cli/)
 
 A small, dependency-free command-line calculator for adding, subtracting, multiplying and dividing two integers.
 
